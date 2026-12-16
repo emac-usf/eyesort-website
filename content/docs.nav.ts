@@ -3,6 +3,7 @@ export const DOCS_NAV = [
     title: "Start Here",
     items: [
       { title: "Overview and Scope", href: "/docs" },
+      { title: "User Manual", href: "/docs/user-manual" },
       { title: "System and Data Requirements", href: "/docs/start-here/requirements" },
       { title: "Install and Upgrade", href: "/docs/start-here/install-upgrade" },
       { title: "Prepare EEG Events and IA File", href: "/docs/start-here/prepare-inputs" },

@@ -38,6 +38,12 @@ export default function HomePage() {
               Start with sample data
             </Link>
             <a
+              href={LINKS.userManual}
+              className="rounded-lg border-2 border-sky-600 px-6 py-3 font-semibold text-sky-700 transition-colors hover:bg-sky-50"
+            >
+              Download User Manual (PDF)
+            </a>
+            <a
               href={LINKS.pluginZip}
               className="rounded-lg border-2 border-slate-300 px-6 py-3 font-semibold text-slate-900 transition-colors hover:border-sky-600 hover:text-sky-700"
             >
@@ -223,15 +229,23 @@ export default function HomePage() {
                 Manual and manuscript
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Use the versioned manual for the complete workflow. The citation is to be
-                determined after publication.
+                Use the versioned manual for the complete workflow and cite the published
+                article in <em>Behavior Research Methods</em>.
               </p>
-              <Link
-                href="/resources#citation"
-                className="mt-5 inline-block font-semibold text-sky-700 hover:text-sky-800"
-              >
-                View citation status →
-              </Link>
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                <a
+                  href={LINKS.userManual}
+                  className="font-semibold text-sky-700 hover:text-sky-800"
+                >
+                  User Manual (PDF) ↓
+                </a>
+                <Link
+                  href="/resources#citation"
+                  className="font-semibold text-sky-700 hover:text-sky-800"
+                >
+                  Cite EyeSort →
+                </Link>
+              </div>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <p className="text-sm font-semibold uppercase tracking-wide text-sky-700">
