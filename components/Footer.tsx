@@ -31,8 +31,6 @@ export function Footer() {
               <li>
                 <a
                   href={LINKS.userManual}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="text-slate-600 hover:text-slate-900 transition-colors"
                 >
                   User Manual (PDF)

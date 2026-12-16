@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { docsNav } from "@/lib/docs-nav";
-import { LINKS } from "@/lib/links";
 
 export function DocsSidebar() {
   const pathname = usePathname();
@@ -40,16 +39,6 @@ export function DocsSidebar() {
           </ul>
         </div>
       ))}
-      <div className="border-t border-slate-200 pt-4">
-        <a
-          href={LINKS.userManual}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block rounded px-3 py-2 text-sm font-medium text-sky-700 hover:bg-sky-50"
-        >
-          EyeSort 1.0 Manual (PDF)
-        </a>
-      </div>
     </nav>
   );
 

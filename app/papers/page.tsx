@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { CopyCitationButton } from "@/components/CopyCitationButton";
+import { CITATION } from "@/lib/site";
 
 export const metadata = {
   title: "Papers – EyeSort",
@@ -16,13 +17,12 @@ type Paper = {
 };
 
 const methodsManuscript: Paper = {
-  title:
-    "EyeSort: An EEGLAB-integrated toolbox for behavioral categorization of eye fixation events in EEG-EM co-registered data",
-  authors: "Snyder, B., Milligan, S., & Schotter, E.",
-  year: "2025",
-  venue: "Preprint",
-  href: "https://www.researchgate.net/publication/397322985_EyeSort_an_EEGLAB-integrated_toolbox_for_behavioral_categorization_of_eye_fixation_events_in_EEG-EM_co-registered_data",
-  linkLabel: "View preprint on ResearchGate",
+  title: CITATION.title,
+  authors: CITATION.authors,
+  year: CITATION.year,
+  venue: CITATION.venue,
+  href: CITATION.href,
+  linkLabel: "View published article",
 };
 
 const relatedPublications: Paper[] = [
@@ -92,15 +92,20 @@ export default function PapersPage() {
         </div>
         <aside className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-6">
           <h3 className="text-lg font-semibold">Citing EyeSort</h3>
-          <p className="mt-2 leading-relaxed text-slate-700">
-            The official citation will be determined after publication.
+          <p className="mt-2 max-w-3xl leading-relaxed text-slate-700">
+            {CITATION.text}
           </p>
-          <Link
-            href="/resources#citation"
-            className="mt-4 inline-block font-semibold text-sky-700 hover:text-sky-800"
-          >
-            View citation status →
-          </Link>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <CopyCitationButton />
+            <a
+              href={CITATION.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-sky-700 underline hover:text-sky-800"
+            >
+              DOI: {CITATION.doi}
+            </a>
+          </div>
         </aside>
       </section>
 

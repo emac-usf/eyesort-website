@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CopyCitationButton } from "@/components/CopyCitationButton";
 import { LINKS } from "@/lib/links";
 import { CITATION, RELEASE } from "@/lib/site";
 
@@ -28,7 +29,7 @@ export default function ResourcesPage() {
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight">Resources</h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-600">
-          Find the plugin, sample materials, manual, release history, citation status,
+          Find the plugin, sample materials, manual, release history, citation,
           source code, and license in one place. The files below serve different purposes;
           download the plugin ZIP itself to install EyeSort.
         </p>
@@ -40,8 +41,8 @@ export default function ResourcesPage() {
       >
         <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
           <li><a href="#downloads" className="text-sky-700 hover:text-sky-800">Downloads</a></li>
+          <li><a href="#manual" className="text-sky-700 hover:text-sky-800">User Manual</a></li>
           <li><a href="#sample-data" className="text-sky-700 hover:text-sky-800">Sample data</a></li>
-          <li><a href="#manual" className="text-sky-700 hover:text-sky-800">User manual</a></li>
           <li><a href="#releases" className="text-sky-700 hover:text-sky-800">Releases</a></li>
           <li><a href="#citation" className="text-sky-700 hover:text-sky-800">Citation</a></li>
           <li><a href="#source-license" className="text-sky-700 hover:text-sky-800">Source and license</a></li>
@@ -88,6 +89,26 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      <section id="manual" className="scroll-mt-24 border-b border-slate-200 py-12">
+        <h2 className="text-3xl font-bold">User Manual</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed text-slate-700">
+          The EyeSort {RELEASE.version} User Manual is the versioned long-form guide for installation,
+          input preparation, GUI steps, scripting, quality control, and troubleshooting.
+          The web documentation provides shorter task-oriented guidance.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={LINKS.userManual}
+            className={resourceLinkClass}
+          >
+            Download EyeSort {RELEASE.version} User Manual (PDF)
+          </a>
+          <Link href="/docs" className={secondaryLinkClass}>
+            Browse web documentation
+          </Link>
+        </div>
+      </section>
+
       <section id="sample-data" className="scroll-mt-24 border-b border-slate-200 py-12">
         <h2 className="text-3xl font-bold">Sample data and configurations</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -121,28 +142,6 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section id="manual" className="scroll-mt-24 border-b border-slate-200 py-12">
-        <h2 className="text-3xl font-bold">Documentation and user manual</h2>
-        <p className="mt-4 max-w-3xl leading-relaxed text-slate-700">
-          The EyeSort {RELEASE.version} User Manual is the versioned long-form guide for installation,
-          input preparation, GUI steps, scripting, quality control, and troubleshooting.
-          The web documentation provides shorter task-oriented guidance.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={LINKS.userManual}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={resourceLinkClass}
-          >
-            Open EyeSort {RELEASE.version} User Manual
-          </a>
-          <Link href="/docs" className={secondaryLinkClass}>
-            Browse web documentation
-          </Link>
-        </div>
-      </section>
-
       <section id="releases" className="scroll-mt-24 border-b border-slate-200 py-12">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
           <div>
@@ -167,7 +166,20 @@ export default function ResourcesPage() {
 
       <section id="citation" className="scroll-mt-24 border-b border-slate-200 py-12">
         <h2 className="text-3xl font-bold">Citation</h2>
-        <p className="mt-4 text-lg leading-relaxed text-slate-700">{CITATION.status}</p>
+        <p className="mt-4 max-w-4xl text-lg leading-relaxed text-slate-700">
+          {CITATION.text}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <CopyCitationButton />
+          <a
+            href={CITATION.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={secondaryLinkClass}
+          >
+            View published article (DOI)
+          </a>
+        </div>
       </section>
 
       <section id="source-license" className="scroll-mt-24 py-12">
